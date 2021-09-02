@@ -38,7 +38,7 @@ Total time to run griffin_GC_correction: ~45 minutes
 
 10. If you do not want the snakemake to use 8 CPUs, open the cluster_slurm.yaml (run_demo/griffin_GC_correction/config/cluster_slurm.yaml) and edit the ncpus parameter (line 18) for the GC_counts step (other parameters in this file are not used unless launching to a slurm cluster). Increasing the CPUs will parallelize genomic regions to make the analysis run faster, as long as your computer has the CPUs available. 
 
-11. Run the snakemake (expected runtime 30 minutes - 8 cores):  
+11. Run the snakemake (expected runtime: 30 minutes - 8 CPU):  
 	`snakemake -s griffin_GC_correction.snakefile -np #dry run to print a list of jobs`  
 	`snakemake -s griffin_GC_correction.snakefile`  
 
