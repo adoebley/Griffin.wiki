@@ -9,7 +9,7 @@ Total time to run the griffin_nucleosome_profiling demo: ~15 minutes
 	`cp -r snakemakes/griffin_nucleosome_profiling run_demo`
 
 3. Copy the samples.GC.yaml and sites.yaml from demo/griffin_nucleosome_profiling_demo_files/config into the snakemake config folder:  
-	cp demo/griffin_nucleosome_profiling_demo_files/config/* run_demo/griffin_nucleosome_profiling/config/  
+	`cp demo/griffin_nucleosome_profiling_demo_files/config/* run_demo/griffin_nucleosome_profiling/config/`  
 
 4. If you haven't already downloaded the reference genome, download it from the link below (if you don't have wget, you can open the link in a browser), unzip it, and put it in a location of your choice (ex. Ref):  
 	`wget http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz`  
