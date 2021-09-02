@@ -5,7 +5,7 @@ This wiki contains instructions for running a demo of Griffin on a small bam fil
 2. GC correction
 3. Nucleosome profiling
 
-To run this demo, we recommend that you use a conda environment to install the correct package versions. Testing was performed using conda 4.10.3 (installed with miniconda https://docs.conda.io/en/latest/miniconda.html).  
+To run this demo, we recommend that you use a conda environment to install the correct package versions. Testing was performed using conda 4.10.3 (https://docs.conda.io/en/latest/miniconda.html).  
 
 Instructions for initializing the conda environment. Use this conda environment for all steps.  
 `conda create --name griffin_demo python=3.7.4`  
