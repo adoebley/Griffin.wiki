@@ -40,6 +40,6 @@ Total time to run griffin_GC_correction: ~45 minutes
 
 11. Run the snakemake (expected runtime 30 minutes - 8 cores):  
 	`snakemake -s griffin_GC_correction.snakefile -np #dry run to print a list of jobs`  
-	`snakemake -s griffin_filter_sites.snakefile`  
+	`snakemake -s griffin_GC_correction.snakefile`  
 
 12. The outputs should be very similar to the expected outputs (plots should appear identical) but there might be small differences due to the way the GC correction handles unknown bases.  
