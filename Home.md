@@ -8,7 +8,7 @@ This wiki contains instructions for running a demo of Griffin on a small bam fil
 To run this demo, we recommend that you use a conda environment to install the correct package versions. Testing was performed using conda 4.10.3 (installed with miniconda https://docs.conda.io/en/latest/miniconda.html).  
 
 Instructions for initializing the conda environment. Use this conda environment for all steps.  
-`conda create --name griffin_demo python=3.7.4`
+`conda create --name griffin_demo python=3.7.4`  
 `conda activate griffin_demo`  
 `pip install snakemake==5.5.4`  
 `pip install pandas==1.2.4`  
