@@ -1,6 +1,6 @@
 # Welcome to the Griffin wiki!
 
-This wiki contains instructions for running a demo of Griffin on a small bam file. There are three steps which can be run independantly for the demo:
+This wiki contains instructions for running a demo of Griffin on a small bam file. There are three steps which can be run independently for the demo:
 1. Filter sites
 2. GC correction
 3. Nucleosome profiling
