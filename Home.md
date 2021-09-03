@@ -1,4 +1,4 @@
-## Welcome to the Griffin wiki!
+# Welcome to the Griffin wiki!
 
 This wiki contains instructions for running a demo of Griffin on a small bam file. There are three steps which can be run independently for the demo:
 1. Filter sites
@@ -19,7 +19,7 @@ Instructions for initializing the conda environment. Use this conda environment 
 `conda install -c bioconda samtools=1.13`  
 
 
-# griffin_filter_sites 
+## Filter sites  
 Total time to run this step: 10-15 minutes
 
 1. If you haven't already activated the conda environment, activate it:  
@@ -56,7 +56,7 @@ Total time to run this step: 10-15 minutes
 10. The expected outputs are 1000 high mapability sites and 1000 low mapability sites (see: `demo/griffin_filter_sites_demo_files/expected_results/`).
 
 
-# griffin_GC_correction
+## GC correction
 Total time to run griffin_GC_correction: ~45 minutes
 
 1. If you haven't already activated the conda environment, activate it:  
@@ -103,7 +103,7 @@ Total time to run griffin_GC_correction: ~45 minutes
 12. The outputs should be very similar to the expected outputs (plots should appear identical) but there might be small differences due to the way the GC correction handles unknown bases.  
 
 
-# griffin_nucleosome_profiling  
+## Nucleosome profiling  
 Total time to run the griffin_nucleosome_profiling demo: ~15 minutes
 
 1. If you haven't already activated the conda environment, activate it:  
