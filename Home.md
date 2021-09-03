@@ -44,10 +44,11 @@ Total time to run this step: 10-15 minutes
 	`cd ../run_demo/griffin_filter_sites/`  
 
 7. Open the config.yaml file (run_demo/griffin_filter_sites/config/config.yaml) and update the paths to the reference files to point to the location of these files on your computer (either relative or absolute path):  
-> mapability_track: ../../Ref/k50.Umap.MultiTrackMappability.bw<p>
+	> mapability_track: ../../Ref/k50.Umap.MultiTrackMappability.bw<p>
 
 8. Open the sites.yaml (run_demo/griffin_filter_sites/config/sites.yaml) and update the path to the demo sites file:   
-> CTCF_demo: ../../demo/griffin_filter_sites_demo_files/input/CTCF.hg38.2000demo.txt  
+	> site_files:  
+	>   CTCF_demo: ../../demo/griffin_filter_sites_demo_files/expected_results/CTCF_demo.high_mapability.txt  
 
 9. Run the snakemake (expected runtime: ~11 seconds):  
 	`snakemake -s griffin_filter_sites.snakefile -np #dry run to print a list of jobs`  
@@ -93,7 +94,8 @@ Total time to run griffin_GC_correction: ~45 minutes
 	> genome_GC_frequency: ../../Ref/genome_GC_frequency  
 
 9. Open the samples.yaml (run_demo/griffin_GC_correction/config/samples.yaml) and update the path to the demo bam file:  
-	> Healthy_demo: ../../demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam
+	> samples:  
+	>   Healthy_demo: ../../demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam
 
 10. If you do not want the snakemake to use 8 CPUs, open the cluster_slurm.yaml (run_demo/griffin_GC_correction/config/cluster_slurm.yaml) and edit the ncpus parameter (line 18) for the GC_counts step (other parameters in this file are not used unless launching to a slurm cluster). Increasing the CPUs will parallelize genomic regions to make the analysis run faster, as long as your computer has the CPUs available. 
 
@@ -138,13 +140,14 @@ Total time to run the griffin_nucleosome_profiling demo: ~15 minutes
 	> reference_genome: ../../Ref/hg38.fa  
 
 9. Open the sites.yaml (run_demo/griffin_nucleosome_profiling/config/sites.yaml) and update the path to the demo sites file (if you have run the filter sites demo, you can use the path to your results instead):  
-	> CTCF_demo: ../../demo/griffin_filter_sites_demo_files/expected_results/CTCF_demo.high_mapability.txt  
+	> site_files:  
+	>   CTCF_demo: ../../demo/griffin_filter_sites_demo_files/expected_results/CTCF_demo.high_mapability.txt  
 
 10. Open the samples.GC.yaml (run_demo/griffin_nucleosome_profiling/config/samples.yaml) and update the path to the demo bam file and GC correction file (if you have run the GC correction demo, you can use the path to your results instead):  
  	>samples:  
- 	>  Healthy_demo:  
- 	>    bam: ../../demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam  
- 	>    GC_bias: ../../demo/griffin_GC_correction_demo_files/expected_results/Healthy_demo.GC_bias.txt  
+ 	>  Healthy_demo:  
+ 	>    bam: ../../demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam  
+ 	>    GC_bias: ../../demo/griffin_GC_correction_demo_files/expected_results/Healthy_demo.GC_bias.txt  
 
 11. Run the snakemake (expected runtime: ~1 minute):  
 	`snakemake -s griffin_nucleosome_profiling.snakefile -np #dry run to print a list of jobs`  
