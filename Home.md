@@ -76,6 +76,7 @@ Total time to run griffin_GC_correction: ~45 minutes
 
 5. Convert the demo cram file to bam and create an index (takes ~1 minute):  
 	`samtools view -b -T Ref/hg38.fa -o demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.cram`  
+
 	`samtools index demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam`  
 
 6. Navigate to the scripts folder and add this folder to your path:  
@@ -123,6 +124,7 @@ Total time to run the griffin_nucleosome_profiling demo: ~15 minutes
 
 5. Convert the demo cram file to bam and create an index (takes ~1 minute):  
 	`samtools view -b -T Ref/hg38.fa -o demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.cram`  
+
 	`samtools index demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam`  
 
 6. Navigate to the scripts folder and add this folder to your path:  
