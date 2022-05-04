@@ -15,9 +15,9 @@ Instructions for initializing the conda environment. Use this conda environment 
 `conda install pandas=1.3.2`  
 `conda install scipy=1.7.1`  
 `conda install pyBigWig=0.3.17`  
-`pip install matplotlib==3.4.1` 
-`conda install -c bioconda samtools=1.13` 
-`conda install -c bioconda bedtools=2.29.2`
+`pip install matplotlib==3.4.1`  
+`conda install -c bioconda samtools=1.13`  
+`conda install -c bioconda bedtools=2.29.2`  
 `pip install pybedtools==0.8.0 #also installs pysam-0.19.0`  
 `conda install statsmodels=0.13.2 #only needed for mappability correction`
 
@@ -37,7 +37,7 @@ Total time to run griffin_GC_and_mappability_correction: ~45 minutes
 	`gunzip hg38.fa.gz`  
 	`mv hg38.fa Ref/`  
 
-4. Download the mapability track (1.2gb) from the link below (if you don't have wget, you can open the link in a browser) and put it in Ref (the download may take a few minutes, you can also symlink an existing copy into the Ref folder): 
+4. Download the mapability track (1.2gb) from the link below (if you don't have wget, you can open the link in a browser) and put it in Ref (the download may take a few minutes, you can also symlink an existing copy into the Ref folder):  
 	`wget https://hgdownload.soe.ucsc.edu/gbdb/hg38/hoffmanMappability/k100.Umap.MultiTrackMappability.bw`  
 	`mv k100.Umap.MultiTrackMappability.bw Ref/`  
 
@@ -68,36 +68,27 @@ Total time to run the griffin_nucleosome_profiling demo: ~15 minutes
 1. If you haven't already activated the conda environment, activate it:  
 	`conda activate griffin_demo`  
 
-2. Copy snakemakes/griffin_nucleosome_profiling/ to a location where you would like to do the analysis (ex. a directory called run_demo):  
-	`mkdir run_demo`  
+2. Copy snakemakes/griffin_nucleosome_profiling/ to a location where you would like to do the analysis (In this demo, we will use a directory called run_demo): 
+	`mkdir run_demo #if you haven't already made this directory`  
 	`cp -r snakemakes/griffin_nucleosome_profiling run_demo`
 
-3. Copy the samples.GC.yaml and sites.yaml from demo/griffin_nucleosome_profiling_demo_files/config into the snakemake config folder:  
-	`cp demo/griffin_nucleosome_profiling_demo_files/config/* run_demo/griffin_nucleosome_profiling/config/`  
-
-4. If you haven't already downloaded the reference genome, download it from the link below (if you don't have wget, you can open the link in a browser), unzip it, and put it in a location of your choice (ex. Ref):  
+3. If you haven't already downloaded the reference genome (during the GC correction demo above), download it from the link below (if you don't have wget, you can open the link in a browser), unzip it, and put it in Ref (the download may take a few minutes, you can also symlink an existing copy into the Ref folder):  
 	`wget http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz`  
 	`gunzip hg38.fa.gz`  
 	`mv hg38.fa Ref/`  
 
-5. Convert the demo cram file to bam and create an index (takes ~1 minute):  
+4. If you haven't already converted the demo cram file to bam file, convert it (takes ~1 minute):  
 	`samtools view -b -T Ref/hg38.fa -o demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.cram`  
 
 	`samtools index demo/bam/Healthy_GSM1833219_downsampled.sorted.mini.bam`  
 
-6. Navigate to the scripts folder and add this folder to your path:  
-	`cd scripts/`  
-	`export PATH=$PATH:$PWD`  
+5. Navigate to the folder with the snakefile:  
+	`cd run_demo/griffin_nucleosome_profiling/`
 
-7. Navigate to the folder with the snakefile:  
-	`cd ../run_demo/griffin_nucleosome_profiling/`
-
-8. Open the config.yaml file (run_demo/griffin_nucleosome_profiling/config/config.yaml) and update the path to the reference genome to point to the location of this file on your computer (either relative or absolute path):  
-	> reference_genome: ../../Ref/hg38.fa  
-
-9. Open the sites.yaml (run_demo/griffin_nucleosome_profiling/config/sites.yaml) and update the path to the demo sites file (if you have run the filter sites demo, you can use the path to your results instead):  
-	> site_files:  
-	>   CTCF_demo: ../../demo/griffin_filter_sites_demo_files/expected_results/CTCF_demo.high_mapability.txt  
+6. Open the sites.yaml (run_demo/griffin_nucleosome_profiling/config/sites.yaml) and update the path to the demo sites file (if you have run the filter sites demo, you can use the path to your results instead):  
+	> site_lists:  
+	>   CTCF_demo: ../../demo/griffin_nucleosome_profiling_demo_files/sites/CTCF.hg38.1000.txt  
+	>   LYL1_demo: ../../demo/griffin_nucleosome_profiling_demo_files/sites/LYL1.hg38.1000.txt  
 
 10. Open the samples.GC.yaml (run_demo/griffin_nucleosome_profiling/config/samples.yaml) and update the path to the demo bam file and GC correction file (if you have run the GC correction demo, you can use the path to your results instead):  
  	>samples:  
