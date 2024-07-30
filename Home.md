@@ -14,11 +14,13 @@ Instructions for initializing the conda environment. Use this conda environment 
 `pip install snakemake==5.19.2`  
 `conda install pandas=1.3.2`  
 `conda install scipy=1.7.1`  
-`conda install pyBigWig=0.3.17`  
+`conda install -c bioconda pyBigWig=0.3.17`  
 `pip install matplotlib==3.4.1`  
 `conda install -c bioconda samtools=1.13`  
 `conda install -c bioconda bedtools=2.29.2`  
 `pip install pybedtools==0.8.0 #also installs pysam-0.19.0`  
+`conda install numpy=1.21.2`  
+`conda install nomkl numpy scipy` #this prevents the error discussed in issue #14 (Intel MKL ERROR: Parameter 6 was incorrect on entry to DGELSD)
 
 
 ## GC and mappability correction
