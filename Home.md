@@ -93,7 +93,7 @@ Total time to run the griffin_nucleosome_profiling demo: ~15 minutes
 6. Navigate to the folder with the snakefile:  
 	`cd run_demo/griffin_nucleosome_profiling/`
 
-7. Open the sites.yaml (run_demo/griffin_nucleosome_profiling/config/sites.yaml) and update the path to the demo sites file (if you have run the filter sites demo, you can use the path to your results instead):  
+7. Open the sites.yaml (run_demo/griffin_nucleosome_profiling/config/sites.yaml) and update the path to the demo sites file:  
 	> site_lists:  
 	>   CTCF_demo: ../../demo/griffin_nucleosome_profiling_demo_files/sites/CTCF.hg38.1000.txt  
 
